@@ -71,6 +71,9 @@ Version 3374 is completely network compatible with the previous public release o
 * We reduced UnrealEd's idle CPU consumption
 * The UnrealEd actor browser now has a function to export selected packages only
 * The editor and UCC will now print more detailed error messages when they fail to save a package
+* We added a new folder picker when exporting textures and sounds
+* We improved the context warnings on the defaultproperties importer
+* We now provide for DecoLayers.DensityMap and TerrainMap to be as used as a material for terrain
 
 #### Networking and Netcode
 
@@ -85,6 +88,7 @@ Version 3374 is completely network compatible with the previous public release o
 * We've removed the Windows XP firewall authorization code that generated firewall warning popups
 
 #### Voice Chat
+
 * The 9.6Kbit/s voice codec now works in internet games ([#46](../../issues/46))
 * Auto-joining voice channels should now work reliably
 * The client should now correctly inform the server about its voice chat status
@@ -125,6 +129,8 @@ You can enable aspect ratio scaling by adding the ScalingMode=AspectRatio settin
 
 * We optimized the memory allocation strategy when moving actors
 * We optimized the AI pathfinding code
+* We have improved the precision of trig calculations used for vector mathematics as well as introducing changes to preserve fractional rotation, pitch, and yaw across frames. Together these allow far greater precision movement and aim (e.g. at high zoom zoom) with high frequency input across the full range of weapons, vehicles, and turrets ([#125](../../issues/125))
+* We ensured that bots now use vehicles to reach a bVehicleDestination-flagged jumpspot where there was only one suitable vehicle path to an objective (e.g., AS-Junkyard) ([#257](../../issues/257))
 
 #### Input and Windowing
 
@@ -196,6 +202,7 @@ You can enable aspect ratio scaling by adding the ScalingMode=AspectRatio settin
 * The game now flushes the log file when it closes or crashes
 * We backported several bug fixes and optimizations for the log window
 * The game now supports reading localization files with UTF-16BE encoding ([#460](../../issues/460))
+* Bug reports are now always in English
 
 ### Bug Fixes
 
@@ -292,6 +299,7 @@ You can enable aspect ratio scaling by adding the ScalingMode=AspectRatio settin
 * The roaming energy effect on Onslaught power nodes now works correctly when players switch teams ([#476](../../issues/476))
 * We fixed a bug that could make the game remember the wrong noise in Engine.Actor.MakeNoise
 * The mutant game mode now registers kills correctly ([#497](../../issues/497))
+* We fixed access-nones in Assault when bots are in turrets ([#558](../../issues/558))
 
 #### AI and Pathing
 
@@ -322,6 +330,8 @@ You can enable aspect ratio scaling by adding the ScalingMode=AspectRatio settin
 * We backported UT 469's FMemCache implementation. This will give us some decent performance improvements on some maps
 * We fixed several bugs that broke game relaunching on Linux and macOS
 * We fixed several bugs in the Cache Manager, including one where it would list all packages containing a "ut2" substring in their name as maps
+* We fixed a bug in string handling which truncated the last character in some cases
+* The correct line endings for the operating system are now used when writing to filelogs
 
 ### Stability/Security Fixes
 
@@ -352,6 +362,7 @@ You can enable aspect ratio scaling by adding the ScalingMode=AspectRatio settin
 * We fixed a bug that made maps like DM-HUT-Gephyrophilia crash clients connecting to dedicated servers ([#382](../../issues/382))
 * We fixed a bug that would crash the game when it failed to open a voice channel (e.g., while switching maps) ([#465](../../issues/465))
 * We fixed a security bug that allowed players to call replicated functions without the necessary permissions to do so
+* We fixed a bug that crashed the server when loading too many mutators ([#79](../../issues/79))
 
 #### Audio and 3D Rendering
 
