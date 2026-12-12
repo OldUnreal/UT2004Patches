@@ -188,6 +188,7 @@ You can enable aspect ratio scaling by adding the ScalingMode=AspectRatio settin
 * We added Hebrew and Russian localization and fonts
 * We added Polish localization
 * We updated the German localization
+* We added Dutch localization
 
 #### Miscellaneous
 
